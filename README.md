@@ -5,7 +5,7 @@
 <br>
 
 ![MCU](https://img.shields.io/badge/MCU-STM32F103C8T6-03234B?style=for-the-badge&logo=stmicroelectronics&logoColor=white)
-![Modem](https://img.shields.io/badge/Modem-Quectel%20M65-0A66C2?style=for-the-badge)
+![Modem](https://img.shields.io/badge/Modem-Quectel%20M66-0A66C2?style=for-the-badge)
 ![MQTT](https://img.shields.io/badge/MQTT-3.1.1-660066?style=for-the-badge&logo=mqtt&logoColor=white)
 ![Modbus](https://img.shields.io/badge/Modbus-RTU%20%2F%20RS485-2E7D32?style=for-the-badge)
 ![Language](https://img.shields.io/badge/C-bare--metal-A8B9CC?style=for-the-badge&logo=c&logoColor=white)
@@ -30,7 +30,7 @@
 <tr>
 <td width="58%" valign="top">
 
-A small gateway board sits in the drive cabinet. It reads the **PATVAZ VFD** over **Modbus RTU (RS485)** and streams live telemetry to an **MQTT** broker through a **Quectel M65** cellular modem. It also accepts start/stop, setpoint and parameter commands back from the cloud.
+A small gateway board sits in the drive cabinet. It reads the **PATVAZ VFD** over **Modbus RTU (RS485)** and streams live telemetry to an **MQTT** broker through a **Quectel M66** cellular modem. It also accepts start/stop, setpoint and parameter commands back from the cloud.
 
 Everything runs on an **STM32F103C8T6** with no RTOS: one cooperative super-loop, with each long-running job written as a non-blocking state machine.
 
@@ -47,7 +47,7 @@ Everything runs on an **STM32F103C8T6** with no RTOS: one cooperative super-loop
 |---|---|
 | 🧠 **MCU** | STM32F103C8T6 · Cortex-M3 · 72 MHz |
 | 💾 **Budget** | 64 KB flash · 20 KB RAM |
-| 📶 **Uplink** | Quectel M65 (GSM/GPRS) |
+| 📶 **Uplink** | Quectel M66 (GSM/GPRS) |
 | ☁️ **Cloud** | MQTT 3.1.1 + HTTPS broker discovery |
 | 🔌 **Fieldbus** | Modbus RTU master, 115200 8N1 |
 | 🧵 **Concurrency** | Bare-metal super-loop, non-blocking bus and network |
@@ -126,7 +126,7 @@ flowchart TB
         WEB <--> BRK
     end
 
-    M65["📶 Quectel M65<br/><i>2G modem</i>"]
+    M66["📶 Quectel M66<br/><i>2G modem</i>"]
 
     subgraph BOARD["🟧 STM32F103C8T6 gateway"]
         direction LR
@@ -139,9 +139,9 @@ flowchart TB
     VFD[("⚙️ PATVAZ VFD")]
     DBG["🪵 Debug console"]
 
-    API -. "boot" .-> M65
-    BRK <-->|"GPRS · TCP"| M65
-    M65 <-->|"USART1 · AT"| AT
+    API -. "boot" .-> M66
+    BRK <-->|"GPRS · TCP"| M66
+    M66 <-->|"USART1 · AT"| AT
     MB <-->|"USART2 · RS485"| VFD
     LOOP -.->|"USART3"| DBG
 
@@ -155,7 +155,7 @@ flowchart TB
 sequenceDiagram
     autonumber
     participant B as 📨 Broker
-    participant M as 📶 M65
+    participant M as 📶 M66
     participant F as 🟧 Firmware
     participant V as ⚙️ VFD
 
@@ -265,7 +265,7 @@ stateDiagram-v2
 | **Language** | C (C11), bare metal, no RTOS |
 | **Platform** | STM32CubeIDE · STM32 HAL (F1) · GCC for Arm |
 | **Protocols** | Modbus RTU (FC03 / FC06) · MQTT 3.1.1 · HTTPS (modem SSL) · Hayes / Quectel AT |
-| **Hardware** | STM32F103C8T6 · Quectel M65 · auto-direction RS485 transceiver |
+| **Hardware** | STM32F103C8T6 · Quectel M66 · auto-direction RS485 transceiver |
 | **Tooling** | ST-LINK / SWD · Python bench poller for Ethernet Modbus gateways · Obsidian design notes |
 
 ---
