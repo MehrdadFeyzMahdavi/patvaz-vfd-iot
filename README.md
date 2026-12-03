@@ -14,6 +14,7 @@
 **Firmware that connects an industrial variable-frequency drive to the cloud over a 2G cellular link, on a low-cost microcontroller with 20 KB of RAM.**
 
 [Overview](#-overview) •
+[Board](#%EF%B8%8F-the-board) •
 [Highlights](#-engineering-highlights) •
 [Architecture](#%EF%B8%8F-architecture) •
 [Reliability](#%EF%B8%8F-reliability) •
@@ -56,6 +57,31 @@ Everything runs on an **STM32F103C8T6** with no RTOS: one cooperative super-loop
 </td>
 </tr>
 </table>
+
+---
+
+## 🖼️ The board
+
+The firmware runs on **PATVAZ YTP-100** (rev 1.0), a custom PCB that puts the MCU, the cellular module, the SIM socket, power conversion and field I/O on one board.
+
+<table>
+<tr>
+<td align="center" width="56%"><img src="docs/board/ytp-100-3d.png" alt="YTP-100 board, 3D render" width="100%"><br><sub><b>3D render</b></sub></td>
+<td align="center" width="44%"><img src="docs/board/ytp-100-layout.png" alt="YTP-100 PCB layout, top copper" width="100%"><br><sub><b>PCB layout</b> (top copper)</sub></td>
+</tr>
+</table>
+
+| Ref | Part | Role |
+|-----|------|------|
+| **U5** | STM32F103C8T6 (LQFP48) | Runs this firmware |
+| **X1** | Crystal | HSE clock source (PLL → 72 MHz) |
+| **U4** | Quectel M66 | 2G cellular module, MQTT and HTTPS over AT commands |
+| **card1** | SIM card holder | SIM for the M66 |
+| **L1 · U2** | Switching regulator stage | Power conversion from the input supply |
+| **P1** | 2-way terminal (`+` / `−`) | Power input |
+| **CN3** | 3-pin connector (`GND RX TX`) | Debug console (USART3) |
+| **LD1 · LD2** | LEDs | Status indicators |
+| **S1** | Push button | |
 
 ---
 
@@ -265,7 +291,7 @@ stateDiagram-v2
 | **Language** | C (C11), bare metal, no RTOS |
 | **Platform** | STM32CubeIDE · STM32 HAL (F1) · GCC for Arm |
 | **Protocols** | Modbus RTU (FC03 / FC06) · MQTT 3.1.1 · HTTPS (modem SSL) · Hayes / Quectel AT |
-| **Hardware** | STM32F103C8T6 · Quectel M66 · auto-direction RS485 transceiver |
+| **Hardware** | PATVAZ YTP-100 rev 1.0 custom PCB · STM32F103C8T6 · Quectel M66 · auto-direction RS485 transceiver |
 | **Tooling** | ST-LINK / SWD · Python bench poller for Ethernet Modbus gateways · Obsidian design notes |
 
 ---
